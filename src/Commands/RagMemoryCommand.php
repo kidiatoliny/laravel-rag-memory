@@ -1,12 +1,12 @@
 <?php
 
-namespace VendorName\Skeleton\Commands;
+namespace Akira\RagMemory\Commands;
 
 use Illuminate\Console\Command;
 
-class SkeletonCommand extends Command
+class RagMemoryCommand extends Command
 {
-    public $signature = 'skeleton';
+    public $signature = 'laravel-rag-memory';
 
     public $description = 'My command';
 
