@@ -1,10 +1,12 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Akira\RagMemory\Commands;
 
 use Illuminate\Console\Command;
 
-class RagMemoryCommand extends Command
+final class RagMemoryCommand extends Command
 {
     public $signature = 'laravel-rag-memory';
 

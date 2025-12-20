@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Akira\RagMemory\Facades;
 
 use Illuminate\Support\Facades\Facade;
@@ -7,7 +9,7 @@ use Illuminate\Support\Facades\Facade;
 /**
  * @see \Akira\RagMemory\RagMemory
  */
-class RagMemory extends Facade
+final class RagMemory extends Facade
 {
     protected static function getFacadeAccessor(): string
     {

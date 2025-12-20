@@ -1,30 +1,36 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Akira\RagMemory\Tests;
 
+use Akira\Debugger\DebuggerServiceProvider;
+use Akira\RagMemory\RagMemoryServiceProvider;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Orchestra\Testbench\TestCase as Orchestra;
-use Akira\RagMemory\RagMemoryServiceProvider;
+use Override;
 
-class TestCase extends Orchestra
+abstract class TestCase extends Orchestra
 {
+    #[Override]
     protected function setUp(): void
     {
         parent::setUp();
 
         Factory::guessFactoryNamesUsing(
-            fn (string $modelName) => 'Akira\\RagMemory\\Database\\Factories\\'.class_basename($modelName).'Factory'
+            static fn (string $modelName): string => 'Akira\RagMemory\Database\Factories\\' . class_basename($modelName) . 'Factory',
         );
     }
 
-    protected function getPackageProviders($app)
+    protected function getPackageProviders($app): array
     {
         return [
             RagMemoryServiceProvider::class,
+            DebuggerServiceProvider::class,
         ];
     }
 
-    public function getEnvironmentSetUp($app)
+    protected function getEnvironmentSetUp($app): void
     {
         config()->set('database.default', 'testing');
 

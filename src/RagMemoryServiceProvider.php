@@ -1,12 +1,14 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Akira\RagMemory;
 
+use Akira\RagMemory\Commands\RagMemoryCommand;
 use Spatie\LaravelPackageTools\Package;
 use Spatie\LaravelPackageTools\PackageServiceProvider;
-use Akira\RagMemory\Commands\RagMemoryCommand;
 
-class RagMemoryServiceProvider extends PackageServiceProvider
+final class RagMemoryServiceProvider extends PackageServiceProvider
 {
     public function configurePackage(Package $package): void
     {

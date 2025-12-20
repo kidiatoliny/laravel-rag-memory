@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Akira\RagMemory;
 
-class RagMemory {}
+final class RagMemory {}
